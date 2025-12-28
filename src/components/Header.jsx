@@ -1,8 +1,15 @@
+"use client";
 import Link from "next/link";
 import React from "react";
 import "./Header.css";
+import { usePathname } from "next/navigation";
+import NavLink from "./NavLink/NavLink";
 
 const Header = () => {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/dashboard")) return <></>;
+
   return (
     <div className="px-5 py-10 flex justify-between items-center border-b border-gray-800">
       <Link href="/">
@@ -11,9 +18,9 @@ const Header = () => {
 
       <div className="flex justify-center items-center gap-5">
         <nav className="flex gap-4">
-          <Link href="/">Home</Link>
-          <Link href="/tutorials">Tutorials</Link>
-          <Link href="/about">About</Link>
+          <NavLink href="/tutorials">Tutorials</NavLink>
+          <NavLink href="/about">About</NavLink>
+          <NavLink href="/stories">Stories</NavLink>
         </nav>
         <Link
           href="/login"

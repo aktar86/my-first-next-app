@@ -1,12 +1,12 @@
 import Title from "@/components/Title";
 import React from "react";
 
-const Tutorials = () => {
+const AddStory = () => {
   return (
     <div>
-      <Title> This is my Tutorials page</Title>
+      <Title>Add Story Page</Title>
     </div>
   );
 };
 
-export default Tutorials;
+export default AddStory;
